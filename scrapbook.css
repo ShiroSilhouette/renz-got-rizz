@@ -39,12 +39,10 @@
   top: 12cqw;
   width: 57%;
   padding: 5.9cqw 4cqw 5.4cqw;
-  border: 1.5cqw solid transparent;
-  background:
-    linear-gradient(var(--paper-light), var(--paper-light)) padding-box,
-    repeating-linear-gradient(90deg, var(--accent) 0 .65cqw, var(--paper-light) .65cqw 1.28cqw) border-box;
+  border: 1.5cqw solid var(--paper-light);
+  background: var(--paper-light);
   box-shadow:
-    0 0 0 .4cqw var(--paper-deep),
+    0 0 0 .4cqw var(--accent),
     .8cqw 2.4cqw 3cqw color-mix(in srgb, var(--accent-dark) 20%, transparent);
   text-align: center;
 }
