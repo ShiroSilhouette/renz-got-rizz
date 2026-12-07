@@ -7,8 +7,8 @@ window.WEDDING = {
   location: "Zamboanga City, Philippines",
 
   // Include the time-zone offset so the countdown works for guests everywhere.
-  ceremonyStarts: "2027-01-30T12:00:00+08:00",
-  eventTimeLabel: "Saturday, January 30, 2027 · 12:00 PM",
+  ceremonyStarts: "2027-01-30T14:00:00+08:00",
+  eventTimeLabel: "Saturday, January 30, 2027 · 2:00 PM",
 
   venues: [
     {
@@ -28,7 +28,7 @@ window.WEDDING = {
   ],
 
   timeline: [
-    { time: "12:00 PM", label: "Wedding ceremony" },
+    { time: "2:00 PM", label: "Wedding ceremony" },
     { time: "4:30 PM", label: "Cocktails & photos" },
     { time: "6:00 PM", label: "Dinner & program" },
     { time: "8:00 PM", label: "Dancing" },
@@ -63,7 +63,7 @@ window.WEDDING = {
     { title: "Arrival", description: "Please arrive a little early so we can start the ceremony together." },
   ],
 
-  rsvpDeadline: "Kindly reply by October 20, 2027.",
+  rsvpDeadline: "Kindly reply by January 15, 2027.",
   // Paste the published Google Forms responder link here when it’s ready.
   rsvpUrl: "https://forms.gle/RPNsjZT8pfL4acZ16",
 

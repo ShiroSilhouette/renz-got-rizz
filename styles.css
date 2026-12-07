@@ -374,11 +374,19 @@ section[id] { scroll-margin-top: 24px; }
   .event-list { gap: 10px; }
   .event-list div { padding-top: 7px; }
   .event-copy .section-heading { font-size: clamp(2.4rem, 7.8vw, 3.6rem); }
-  .timeline .two-column { align-items: start; }
+  .timeline .two-column { grid-template-columns: minmax(0, 1fr); }
   .timeline .section-heading { font-size: clamp(2.65rem, 7.8vw, 4.1rem); }
-  .timeline-photo { margin-top: 20px; }
+  .timeline-photo { border-radius: .75rem; }
+  .timeline-photo img { aspect-ratio: 3 / 2; }
   .timeline-list li { grid-template-columns: 1fr; gap: 4px; padding-block: 8px; }
   .entourage-grid { grid-template-columns: repeat(2, 1fr); }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 24rem;
+    margin-inline: auto;
+    row-gap: 14px;
+  }
   .gallery-thumbnails { display: none; }
 }
 @media (max-width: 440px) {
@@ -389,8 +397,6 @@ section[id] { scroll-margin-top: 24px; }
   .event-copy > .eyebrow { font-size: .59rem; }
   .event .two-column { grid-template-columns: .73fr 1fr; }
   .event-photo img { aspect-ratio: .67; }
-  .timeline .two-column { grid-template-columns: 1.15fr .85fr; }
-  .timeline-photo img { aspect-ratio: .7; }
   .venue-grid, .attire-grid { gap: 12px; }
   .venue-card .venue-address { font-size: .74rem; }
   .attire-grid article { padding: 14px 9px; }
