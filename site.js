@@ -1,0 +1,237 @@
+(() => {
+  "use strict";
+
+  const wedding = window.WEDDING;
+  const base = document.body.dataset.base;
+  const select = (selector) => document.querySelector(selector);
+  const copy = { ...wedding, names: `${wedding.partnerOne} & ${wedding.partnerTwo}` };
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    if (text) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  function setPhoto(img, key) {
+    const { file, alt, position } = wedding.photos[key];
+    img.src = `${base}assets/photos/${encodeURIComponent(file)}`;
+    img.alt = alt;
+    img.style.objectPosition = position;
+  }
+
+  for (const node of document.querySelectorAll("[data-copy]")) {
+    node.textContent = copy[node.dataset.copy];
+  }
+  for (const img of document.querySelectorAll("[data-photo]")) {
+    setPhoto(img, img.dataset.photo);
+  }
+
+  function setupInvitation() {
+    const cover = select("#cover");
+    const invitation = select("#invitation");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let revealTimer;
+
+    function render(open, animate = false) {
+      clearTimeout(revealTimer);
+      cover.classList.remove("is-opening");
+      cover.hidden = open;
+      invitation.hidden = !open;
+      invitation.classList.toggle("is-revealed", animate);
+      document.title = open ? `${copy.names} · Wedding Invitation` : `${copy.names} · A Love Letter`;
+      if (animate) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+        select("#invite-title").focus({ preventScroll: true });
+      }
+    }
+
+    for (const trigger of document.querySelectorAll("[data-open-invitation]")) {
+      trigger.addEventListener("click", (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (cover.classList.contains("is-opening")) return;
+        cover.classList.add("is-opening");
+        revealTimer = window.setTimeout(() => {
+          window.history.pushState(null, "", "#invitation");
+          render(true, true);
+        }, reducedMotion.matches ? 0 : 920);
+      });
+    }
+    window.addEventListener("hashchange", () => render(location.hash === "#invitation"));
+    render(location.hash === "#invitation");
+  }
+
+  function populateDetails() {
+    const eventList = select("[data-event-list]");
+    const dateAndTime = { label: "Date & time", name: wedding.eventTimeLabel };
+    for (const entry of [dateAndTime, ...wedding.venues]) {
+      const pair = element("div");
+      pair.append(element("dt", entry.label), element("dd", entry.name));
+      eventList.append(pair);
+    }
+
+    for (const venue of wedding.venues) {
+      const card = element("article", "", "venue-card");
+      const image = element("img");
+      image.loading = "lazy";
+      const map = element("a", "View map", "text-link");
+      const arrow = element("span", "", "link-arrow");
+      arrow.setAttribute("aria-hidden", "true");
+      map.append(" ", arrow);
+      if (venue.mapUrl) {
+        map.href = venue.mapUrl;
+        map.target = "_blank";
+        map.rel = "noopener noreferrer";
+        map.setAttribute("aria-label", `View ${venue.label.toLowerCase()} map (opens in a new tab)`);
+      } else {
+        map.hidden = true;
+      }
+      setPhoto(image, venue.photo);
+      card.append(image, element("p", venue.label, "eyebrow"), element("h3", venue.name), element("p", venue.address, "venue-address"), map);
+      select("[data-venues]").append(card);
+    }
+
+    for (const event of wedding.timeline) {
+      const item = element("li");
+      item.append(element("time", event.time), element("span", event.label));
+      select("[data-timeline]").append(item);
+    }
+
+    for (const group of wedding.entourage) {
+      const item = element("article");
+      item.append(element("h3", group.role), ...group.names.map((name) => element("p", name)));
+      select("[data-entourage]").append(item);
+    }
+
+    for (const section of ["attire", "notes"]) {
+      const container = select(`[data-${section}]`);
+      for (const entry of wedding[section]) {
+        const item = element("article");
+        item.append(element("h3", entry.title), element("p", entry.description));
+        container.append(item);
+      }
+    }
+
+    for (const swatch of wedding.swatches) {
+      const item = element("li");
+      const color = element("i");
+      color.style.backgroundColor = swatch.color;
+      color.setAttribute("aria-hidden", "true");
+      item.append(color, element("span", swatch.name));
+      select("[data-swatches]").append(item);
+    }
+
+    const rsvp = select("[data-rsvp-link]");
+    const preview = select("[data-rsvp-preview]");
+    if (wedding.rsvpUrl) {
+      rsvp.href = wedding.rsvpUrl;
+      rsvp.hidden = false;
+      preview.hidden = true;
+    } else {
+      preview.addEventListener("click", () => {
+        select("[data-rsvp-status]").hidden = false;
+      });
+    }
+  }
+
+  function setupCountdown() {
+    const target = Date.parse(wedding.ceremonyStarts);
+    if (!Number.isFinite(target)) return;
+
+    const units = [...select("[data-countdown]").querySelectorAll("[data-unit]")];
+    const secondsPerUnit = [86400, 3600, 60, 1];
+    let timer;
+
+    function tick() {
+      let remaining = Math.max(0, Math.floor((target - Date.now()) / 1000));
+      if (!remaining) clearInterval(timer);
+      for (const [index, unit] of units.entries()) {
+        const seconds = secondsPerUnit[index];
+        const value = Math.floor(remaining / seconds);
+        unit.textContent = String(value).padStart(2, "0");
+        remaining %= seconds;
+      }
+    }
+
+    timer = window.setInterval(tick, 1000);
+    tick();
+  }
+
+  function setupGallery() {
+    const files = window.WEDDING_GALLERY ?? [];
+    const gallery = select("[data-gallery]");
+    const track = select(".gallery-track");
+    const thumbnails = select(".gallery-thumbnails");
+    const position = select(".gallery-position");
+    const toolbar = select(".gallery-toolbar");
+    let active = 0;
+
+    if (!files.length) {
+      gallery.hidden = true;
+      select("[data-gallery-empty]").hidden = false;
+      return;
+    }
+
+    function showPosition(index) {
+      active = index;
+      position.textContent = `${index + 1} / ${files.length}`;
+      for (const [number, button] of [...thumbnails.children].entries()) {
+        button.setAttribute("aria-current", String(number === index));
+      }
+    }
+
+    function goTo(index) {
+      const next = (index + files.length) % files.length;
+      track.scrollTo({ left: next * track.clientWidth, behavior: "auto" });
+      showPosition(next);
+    }
+
+    for (const [index, file] of files.entries()) {
+      const url = `${base}gallery/${encodeURIComponent(file)}`;
+      const figure = element("figure");
+      const photo = element("img");
+      photo.src = url;
+      photo.alt = file.replace(/\.[^.]+$/, "").replace(/^\d+[-_ .]+/, "").replace(/[-_]+/g, " ");
+      photo.loading = index ? "lazy" : "eager";
+      figure.append(photo);
+      track.append(figure);
+
+      const button = element("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `Show photo ${index + 1}: ${photo.alt}`);
+      const thumb = element("img");
+      thumb.src = url;
+      thumb.alt = "";
+      thumb.loading = "lazy";
+      button.append(thumb);
+      button.addEventListener("click", () => goTo(index));
+      thumbnails.append(button);
+    }
+
+    toolbar.hidden = files.length < 2;
+    thumbnails.hidden = files.length < 2;
+    select("[data-previous]").addEventListener("click", () => goTo(active - 1));
+    select("[data-next]").addEventListener("click", () => goTo(active + 1));
+    track.addEventListener("scroll", () => {
+      const next = Math.round(track.scrollLeft / track.clientWidth);
+      if (next !== active) showPosition(next);
+    }, { passive: true });
+    track.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      goTo(active + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    new ResizeObserver(() => goTo(active)).observe(track);
+    showPosition(0);
+  }
+
+  if (select("#cover")) {
+    setupInvitation();
+  } else {
+    document.title = `${copy.names} · Wedding Details`;
+    populateDetails();
+    setupCountdown();
+    setupGallery();
+  }
+})();

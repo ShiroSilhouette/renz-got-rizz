@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An invitation to celebrate our wedding.">
+  <meta name="theme-color" content="#faf7fb">
+  <title>Our Wedding Invitation</title>
+  <link rel="stylesheet" href="./theme.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./scrapbook.css">
+  <script src="./wedding.js" defer></script>
+  <script src="./site.js" defer></script>
+</head>
+<body class="invitation-page" data-base="./">
+  <header class="site-header">
+    <a class="wordmark" href="./" data-copy="monogram" aria-label="Wedding invitation home">R &amp; R</a>
+    <a class="header-link" href="./details/">Wedding details <span class="link-arrow" aria-hidden="true"></span></a>
+  </header>
+  <main>
+    <section class="cover" id="cover" aria-labelledby="cover-title">
+      <div class="cover-copy">
+        <p class="eyebrow">The wedding of</p>
+        <h1 id="cover-title">A love <em>letter.</em></h1>
+        <p class="cover-names" data-copy="names">Renz &amp; Rizzle</p>
+        <p class="cover-date"><span data-copy="dateLabel">January 30, 2027</span><span aria-hidden="true"> · </span><span data-copy="location">Zamboanga City, Philippines</span></p>
+        <a class="button button-primary open-link" href="#invitation" data-open-invitation>Open the invitation <span class="link-arrow" aria-hidden="true"></span></a>
+      </div>
+      <div class="cover-stage">
+        <div class="stage-border" aria-hidden="true"></div>
+        <a class="envelope" href="#invitation" data-open-invitation aria-label="Open the sealed wedding invitation">
+          <div class="envelope-back" aria-hidden="true"></div>
+          <div class="envelope-letter" aria-hidden="true">
+            <span class="eyebrow">You’re invited</span>
+            <span class="letter-names" data-copy="names">Renz &amp; Rizzle</span>
+            <span class="letter-date" data-copy="dateLabel">January 30, 2027</span>
+          </div>
+          <div class="envelope-pocket" aria-hidden="true"></div>
+          <div class="envelope-flap" aria-hidden="true"><span data-copy="names">Renz &amp; Rizzle</span></div>
+          <div class="wax" aria-hidden="true"><span data-copy="monogram">R &amp; R</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="invitation" id="invitation" aria-labelledby="invite-title" hidden>
+      <div class="scrapbook">
+        <div class="scrapbook-opening">
+          <div class="invite-paper">
+            <p class="eyebrow">We invite you</p>
+            <h1 class="invite-names" id="invite-title" tabindex="-1">
+              <span data-copy="partnerOne">Renz</span>
+              <i>&amp;</i>
+              <span data-copy="partnerTwo">Rizzle</span>
+            </h1>
+            <p class="invite-date" data-copy="dateLabel">January 30, 2027</p>
+            <p class="invite-location" data-copy="location">Zamboanga City, Philippines</p>
+          </div>
+
+          <figure class="scrapbook-portrait">
+            <img data-photo="main" width="720" height="960" alt="">
+          </figure>
+          <img class="pressed-leaves" src="./assets/photos/pressed-blush-eucalyptus.webp" width="512" height="768" alt="" loading="lazy">
+          <img class="pressed-cosmos" src="./assets/photos/pressed-ivory-cosmos.webp" width="560" height="560" alt="" loading="lazy">
+
+          <a class="invite-details" href="./details/">
+            <span class="scrapbook-script">The Details</span>
+            <span class="scrapbook-caption">Explore here</span>
+          </a>
+          <figure class="ring-keepsake">
+            <div class="keepsake-lid" aria-hidden="true"></div>
+            <img data-photo="keepsake" width="260" height="190" alt="" loading="lazy">
+          </figure>
+        </div>
+
+        <div class="scrapbook-reply">
+          <figure class="snapshot-strip">
+            <img data-photo="snapshot" width="420" height="300" alt="" loading="lazy">
+            <img data-photo="secondSnapshot" width="420" height="300" alt="" loading="lazy">
+          </figure>
+          <a class="reply-envelope" href="./details/#rsvp">
+            <span class="scrapbook-script">RSVP</span>
+            <span class="scrapbook-caption">Kindly respond</span>
+            <span class="reply-seal" aria-hidden="true">✧</span>
+          </a>
+        </div>
+
+        <div class="scrapbook-story">
+          <details class="story-note">
+            <summary>
+              <span class="scrapbook-script">The Love Story</span>
+              <span class="scrapbook-caption">Discover our story</span>
+            </summary>
+            <p>We’ll share our story here soon.</p>
+          </details>
+          <img class="story-flowers" src="./assets/photos/love-story-flowers.webp" width="512" height="768" alt="" loading="lazy">
+        </div>
+
+        <footer class="scrapbook-signoff">
+          <p class="scrapbook-caption">With love</p>
+          <span class="signoff-mark" data-copy="monogram">R &amp; R</span>
+          <p class="signoff-names" data-copy="names">Renz &amp; Rizzle</p>
+          <a class="text-link close-invitation" href="#">Back to the envelope</a>
+        </footer>
+      </div>
+    </section>
+    <noscript><p class="noscript">You can <a href="./details/">go to the wedding details</a> if the envelope doesn’t open.</p></noscript>
+  </main>
+</body>
+</html>

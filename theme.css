@@ -1,0 +1,37 @@
+/* WEBSITE PALETTE — edit these values to recolor all three screens. */
+:root {
+  --lilac: #c9b3e2;
+  --lavender: #ddd2f4;
+  --baby-blue: #c1d7ee;
+  --powder-blue: #a3b3d5;
+  --blush: #feb2b4;
+  --yellow: #fff387;
+
+  --paper: #faf7fb;
+  --paper-light: #fffcf6;
+  --paper-deep: color-mix(in srgb, var(--lavender) 45%, var(--paper-light));
+  --ink: #302941;
+  --muted: #5e556d;
+  --accent: #655580;
+  --accent-dark: #42486e;
+  --soft-accent: color-mix(in srgb, var(--blush) 74%, var(--lilac));
+  --panel: color-mix(in srgb, var(--lavender) 51%, var(--paper-light));
+  --cool-panel: color-mix(in srgb, var(--baby-blue) 44%, var(--paper-light));
+  --warm-panel: color-mix(in srgb, var(--blush) 23%, var(--paper-light));
+  --line: #b7a8ca;
+
+  --stage-light: var(--baby-blue);
+  --stage-mid: color-mix(in srgb, var(--lavender) 76%, var(--blush));
+  --stage-dark: var(--lilac);
+  --envelope-dark: color-mix(in srgb, var(--powder-blue) 90%, var(--accent-dark));
+  --envelope-light: color-mix(in srgb, var(--powder-blue) 56%, var(--baby-blue));
+  --envelope-line: #6f7faa;
+  --envelope-ink: #282d49;
+  --wax-light: color-mix(in srgb, var(--yellow) 75%, var(--paper-light));
+  --wax-dark: #b39a53;
+  --wax-ink: #594320;
+
+  --display: "Cormorant", Georgia, serif;
+  --script: "Great Vibes", "URW Chancery L", cursive;
+  --body: "DM Sans", system-ui, sans-serif;
+}

@@ -1,0 +1,339 @@
+/* The second screen keeps the same vertical composition at every width. */
+.invitation {
+  background:
+    radial-gradient(ellipse at 50% 12%, var(--paper-light), transparent 77%),
+    var(--panel);
+}
+.invitation.is-revealed { animation: scrapbook-reveal 630ms ease-out both; }
+@keyframes scrapbook-reveal {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.scrapbook {
+  container-type: inline-size;
+  width: min(100%, 610px);
+  margin-inline: auto;
+  background: var(--paper-light);
+  box-shadow: 0 0 50px color-mix(in srgb, var(--accent-dark) 9%, transparent);
+}
+.scrapbook-opening, .scrapbook-reply, .scrapbook-story {
+  position: relative;
+  isolation: isolate;
+}
+.scrapbook-opening { height: 150cqw; }
+.scrapbook-script {
+  display: block;
+  font: 400 clamp(1.65rem, 7.4cqw, 3rem)/.98 var(--script);
+}
+.scrapbook-caption {
+  display: block;
+  font: 600 clamp(.62rem, 2.5cqw, .88rem)/1.22 var(--display);
+  letter-spacing: .095em;
+  text-transform: uppercase;
+}
+.scrapbook a, .scrapbook summary { -webkit-tap-highlight-color: transparent; }
+
+.invite-paper {
+  position: absolute;
+  left: 6%;
+  top: 12cqw;
+  width: 57%;
+  padding: 5.9cqw 4cqw 5.4cqw;
+  border: 1.5cqw solid transparent;
+  background:
+    linear-gradient(var(--paper-light), var(--paper-light)) padding-box,
+    repeating-linear-gradient(90deg, var(--accent) 0 .65cqw, var(--paper-light) .65cqw 1.28cqw) border-box;
+  box-shadow:
+    0 0 0 .4cqw var(--paper-deep),
+    .8cqw 2.4cqw 3cqw color-mix(in srgb, var(--accent-dark) 20%, transparent);
+  text-align: center;
+}
+.invite-paper::before {
+  content: "";
+  position: absolute;
+  inset: .8cqw;
+  border: .55cqw double var(--accent);
+  pointer-events: none;
+}
+.invite-paper .eyebrow {
+  font-size: clamp(.55rem, 2.05cqw, .73rem);
+  letter-spacing: .17em;
+}
+.invite-names {
+  display: grid;
+  justify-items: center;
+  margin: 4cqw 0 3.6cqw;
+  color: var(--accent-dark);
+  font: 400 11.2cqw/.91 var(--script);
+}
+.invite-names i {
+  margin-block: .5cqw;
+  color: var(--accent);
+  font: italic .52em/1 var(--display);
+}
+.invite-date { font: 600 clamp(.93rem, 4cqw, 1.45rem)/1.07 var(--display); }
+.invite-location { margin-top: .55cqw; color: var(--muted); font-size: clamp(.62rem, 2.5cqw, .86rem); }
+
+.scrapbook-portrait {
+  position: absolute;
+  top: 54cqw;
+  right: 5%;
+  z-index: 1;
+  width: 50%;
+  height: 65cqw;
+  padding: 5cqw;
+  border: 1.1cqw double var(--line);
+  border-radius: 43% 57% 45% 55% / 40% 40% 60% 60%;
+  background: linear-gradient(145deg, var(--paper-light), var(--paper-deep) 83%);
+  box-shadow:
+    inset 0 0 0 .65cqw var(--paper-light),
+    1.3cqw 2cqw 3.7cqw color-mix(in srgb, var(--accent-dark) 23%, transparent);
+  transform: rotate(6deg);
+}
+.scrapbook-portrait img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50% / 46%;
+  object-fit: cover;
+  box-shadow: 0 0 0 .5cqw var(--paper-light), 0 0 0 .75cqw var(--line);
+}
+
+.pressed-leaves {
+  position: absolute;
+  top: 14cqw;
+  right: 4%;
+  z-index: 2;
+  width: 28%;
+  height: 53cqw;
+  object-fit: contain;
+  pointer-events: none;
+  transform: scale(1.15);
+  transform-origin: center bottom;
+  filter: drop-shadow(.45cqw .65cqw .55cqw color-mix(in srgb, var(--accent-dark) 16%, transparent));
+}
+
+.pressed-cosmos {
+  position: absolute;
+  z-index: 2;
+  top: 64cqw;
+  left: 2%;
+  width: 46%;
+  height: 46cqw;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(.4cqw .7cqw .6cqw color-mix(in srgb, var(--accent-dark) 16%, transparent));
+}
+
+.invite-details {
+  position: absolute;
+  z-index: 3;
+  top: 103cqw;
+  left: 6.5%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.5cqw;
+  width: 49%;
+  height: 44cqw;
+  padding-bottom: 6cqw;
+  color: var(--accent-dark);
+  text-align: center;
+  text-decoration: none;
+  filter: drop-shadow(.65cqw 1.5cqw 1cqw color-mix(in srgb, var(--accent-dark) 22%, transparent));
+  transition: translate 180ms;
+}
+.invite-details::before, .invite-details::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  clip-path: polygon(50% 14%, 59% 6%, 70% 2%, 81% 3%, 90% 8%, 96% 17%, 99% 29%, 98% 41%, 93% 53%, 85% 64%, 74% 75%, 63% 86%, 50% 99%, 37% 86%, 26% 75%, 15% 64%, 7% 53%, 2% 41%, 1% 29%, 4% 17%, 10% 8%, 19% 3%, 30% 2%, 41% 6%);
+}
+@supports (clip-path: shape(from 50% 14%, close)) {
+  .invite-details::before, .invite-details::after {
+    clip-path: shape(from 50% 14%, curve to 98% 25% with 70% -11% / 94% 0%, curve to 50% 99% with 105% 54% / 78% 74%, curve to 2% 25% with 22% 74% / -5% 54%, curve to 50% 14% with 6% 0% / 30% -11%, close);
+  }
+}
+.invite-details::before {
+  background: repeating-linear-gradient(125deg, var(--line) 0 1px, var(--paper-light) 1px 3px, var(--panel) 3px 5px);
+}
+.invite-details::after { inset: 2cqw; background: linear-gradient(154deg, var(--paper-light), var(--panel)); }
+.invite-details:hover { translate: 0 -3px; }
+.invite-details .scrapbook-script { font-size: clamp(1.5rem, 7.2cqw, 2.9rem); }
+
+.ring-keepsake {
+  position: absolute;
+  z-index: 2;
+  top: 111cqw;
+  right: 8%;
+  width: 30%;
+  height: 35cqw;
+  color: var(--line);
+  transform: rotate(9deg);
+  filter: drop-shadow(.5cqw 1.1cqw .95cqw color-mix(in srgb, var(--accent-dark) 25%, transparent));
+}
+.keepsake-lid, .ring-keepsake img {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  border-radius: 24% 24% 18% 18% / 22% 22% 18% 18%;
+  border: 1.4cqw double var(--line);
+}
+.keepsake-lid {
+  top: 0;
+  height: 48%;
+  background: linear-gradient(133deg, var(--paper-deep), var(--panel) 58%, var(--paper-light));
+  box-shadow: inset 0 0 0 .7cqw var(--paper-light);
+}
+.ring-keepsake img {
+  bottom: 0;
+  height: 57%;
+  object-fit: cover;
+  border: 2cqw solid var(--paper-deep);
+  box-shadow: inset 0 0 0 .2cqw var(--line), 0 .3cqw 0 var(--line);
+}
+
+.scrapbook-reply { height: 51cqw; }
+.snapshot-strip {
+  position: absolute;
+  left: 7.5%;
+  top: -1cqw;
+  z-index: 1;
+  width: 35.5%;
+  padding: 1.9cqw 1.9cqw 3cqw;
+  background: var(--paper-light);
+  box-shadow: .6cqw 1.3cqw 2.8cqw color-mix(in srgb, var(--accent-dark) 20%, transparent);
+  transform: rotate(-5deg);
+}
+.snapshot-strip img {
+  width: 100%;
+  height: 20cqw;
+  object-fit: cover;
+}
+.snapshot-strip img + img { margin-top: 1.4cqw; }
+
+.reply-envelope {
+  position: absolute;
+  top: 7cqw;
+  right: 6.7%;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13cqw;
+  width: 63%;
+  height: 37cqw;
+  padding-top: 4.4cqw;
+  border-radius: 1px;
+  color: var(--envelope-ink);
+  background:
+    linear-gradient(144deg, transparent 49.4%, var(--envelope-line) 50%, transparent 50.6%) right bottom / 50% 64% no-repeat,
+    linear-gradient(216deg, transparent 49.4%, var(--envelope-line) 50%, transparent 50.6%) left bottom / 50% 64% no-repeat,
+    linear-gradient(155deg, var(--envelope-dark), var(--envelope-light));
+  box-shadow: .9cqw 1.7cqw 2.8cqw color-mix(in srgb, var(--accent-dark) 28%, transparent);
+  text-decoration: none;
+  transform: rotate(5deg);
+  transition: transform 180ms;
+}
+.reply-envelope:hover { transform: rotate(2deg) translateY(-3px); }
+.reply-envelope::before, .reply-envelope::after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 65%;
+  content: "";
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.reply-envelope::before {
+  background: repeating-linear-gradient(130deg, var(--envelope-dark) 0 2px, var(--envelope-line) 3px 4px, var(--envelope-dark) 5px 7px);
+}
+.reply-envelope::after {
+  inset: 0 1.4cqw auto;
+  width: auto;
+  height: 61%;
+  background: linear-gradient(165deg, var(--envelope-light), var(--envelope-dark));
+}
+.reply-envelope span { z-index: 1; }
+.reply-seal {
+  position: absolute;
+  top: 59%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 7cqw;
+  height: 7cqw;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--wax-dark);
+  border-radius: 46% 53% 54% 45%;
+  color: var(--wax-ink);
+  background: radial-gradient(circle at 33% 29%, var(--paper-light), var(--wax-light) 48%, var(--wax-dark));
+  font-size: 3.4cqw;
+}
+
+.scrapbook-story { min-height: 50cqw; }
+.story-note {
+  position: relative;
+  z-index: 1;
+  width: 57%;
+  margin: 2cqw 0 0 9%;
+  border: 1.25cqw double var(--line);
+  border-radius: 18% 12% 17% 11% / 12% 16% 11% 16%;
+  color: var(--accent-dark);
+  text-align: center;
+  background: linear-gradient(140deg, var(--paper-light), var(--panel));
+  box-shadow: .65cqw 1.45cqw 2.4cqw color-mix(in srgb, var(--accent-dark) 18%, transparent);
+  transform: rotate(-3deg);
+}
+.story-note summary {
+  display: grid;
+  gap: 2.15cqw;
+  padding: 6.2cqw 5.2cqw 5.2cqw;
+  list-style: none;
+  cursor: pointer;
+}
+.story-note summary::-webkit-details-marker { display: none; }
+.story-note summary:hover .scrapbook-caption { text-decoration: underline; text-underline-offset: .27em; }
+.story-note p {
+  padding: 0 3cqw 3cqw;
+  color: var(--muted);
+  font-size: clamp(.65rem, 2.4cqw, .9rem);
+}
+
+.story-flowers {
+  position: absolute;
+  z-index: 2;
+  top: -2cqw;
+  right: 6%;
+  width: 35%;
+  height: 44cqw;
+  object-fit: contain;
+  pointer-events: none;
+  filter: drop-shadow(.6cqw .8cqw .6cqw color-mix(in srgb, var(--accent-dark) 16%, transparent));
+}
+
+.scrapbook-signoff {
+  display: grid;
+  justify-items: center;
+  gap: 3cqw;
+  padding: 9cqw 5cqw 7cqw;
+  color: var(--paper-light);
+  text-align: center;
+  background:
+    repeating-radial-gradient(ellipse at 7% -30%, transparent 0 7cqw, color-mix(in srgb, var(--paper-light) 8%, transparent) 10cqw, transparent 19cqw),
+    linear-gradient(141deg, var(--accent), var(--accent-dark) 92%);
+}
+.signoff-mark {
+  display: grid;
+  place-items: center;
+  width: 23cqw;
+  height: 27cqw;
+  border-radius: 50%;
+  border: 1cqw double var(--paper-deep);
+  padding-inline-end: .6cqw;
+  font: 400 5.65cqw/1 var(--script);
+  white-space: nowrap;
+}
+.signoff-names { font: 400 clamp(1.5rem, 6.5cqw, 2.45rem)/1 var(--script); }
+.scrapbook-signoff .close-invitation { padding: 10px 4px; font-size: clamp(.59rem, 2cqw, .68rem); }
+.scrapbook-signoff .close-invitation:focus-visible { outline-color: var(--paper-light); }
