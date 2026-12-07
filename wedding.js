@@ -38,7 +38,10 @@ window.WEDDING = {
   entourage: [
     { role: "Parents of the couple", names: ["Parents’ names to come"] },
     { role: "Principal sponsors", names: ["Sponsors’ names to come"] },
-    { role: "Wedding party", names: ["Wedding party names to come"] },
+    { role: "Best Man", names: ["Name to come"] },
+    { role: "Maid of Honor", names: ["Name to come"] },
+    { role: "Groomsmen", names: ["Names to come"] },
+    { role: "Bridesmaids", names: ["Names to come"] },
   ],
 
   attire: [
