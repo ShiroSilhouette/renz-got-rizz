@@ -380,8 +380,9 @@ section[id] { scroll-margin-top: 24px; }
   .timeline-photo { border-radius: .75rem; }
   .timeline-photo img { aspect-ratio: 3 / 2; }
   .timeline-list li { grid-template-columns: 1fr; gap: 4px; padding-block: 8px; }
-  .entourage-grid { column-gap: 12px; }
-  .entourage-grid article:nth-child(-n + 3) h3 { font-size: clamp(1.1rem, 4.7vw, 1.5rem); }
+  .entourage-grid { grid-template-columns: minmax(0, 1fr); }
+  .entourage-grid article,
+  .entourage-grid article:nth-child(-n + 3) { grid-column: auto; }
   .swatches {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
