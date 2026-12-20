@@ -20,9 +20,9 @@ window.WEDDING = {
     },
     {
       label: "Reception",
-      name: "Glass House, Astoria Regency",
+      name: "New Glass House, Astoria Regency",
       address: "Pasonanca, Zamboanga City",
-      mapUrl: "https://www.google.com/maps/place/Astoria+Regency/@6.9504311,122.0729173,271m/data=!3m1!1e3!4m17!1m7!3m6!1s0x325041004e7c266b:0x361323b6360d3e2!2sGlass+House+-+Astoria+Regency!8m2!3d6.9505038!4d122.0736257!16s%2Fg%2F11lymy9zvf!3m8!1s0x3250417a8a42b905:0x23aeaccb53ebefe4!5m2!4m1!1i2!8m2!3d6.9498151!4d122.0735726!16s%2Fg%2F1tf_dyq3?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+      mapUrl: "https://maps.app.goo.gl/4bsuVjuEbcFdGPHu6",
       photo: "reception",
     },
   ],
