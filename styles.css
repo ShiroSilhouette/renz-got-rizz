@@ -213,7 +213,7 @@ section[id] { scroll-margin-top: 24px; }
   position: absolute;
   left: 50%;
   top: 65%;
-  width: 17%;
+  width: 16%;
   aspect-ratio: 1;
   display: grid;
   place-items: center;
