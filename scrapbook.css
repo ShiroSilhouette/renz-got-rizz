@@ -241,22 +241,6 @@
   content: "";
   pointer-events: none;
 }
-.reply-card-corner {
-  position: absolute;
-  z-index: 1;
-  width: 4.2cqw;
-  height: 4.2cqw;
-  display: grid;
-  place-items: center;
-  font: 400 clamp(.75rem, 3.8cqw, 1.5rem)/1 Georgia, serif;
-  color: #9d8042;
-  background: #fff9ee;
-  pointer-events: none;
-}
-.reply-card .corner-tl { top: 1.8cqw; left: 1.8cqw; transform: rotate(45deg); }
-.reply-card .corner-tr { top: 1.8cqw; right: 1.8cqw; transform: rotate(135deg); }
-.reply-card .corner-bl { bottom: 1.8cqw; left: 1.8cqw; transform: rotate(-45deg); }
-.reply-card .corner-br { bottom: 1.8cqw; right: 1.8cqw; transform: rotate(-135deg); }
 .reply-card-monogram {
   display: block;
   flex: 0 0 10.4cqw;
@@ -287,18 +271,24 @@
   z-index: 1;
   width: 57%;
   margin: 2cqw 0 0 9%;
-  border: 1.25cqw double var(--line);
-  border-radius: 18% 12% 17% 11% / 12% 16% 11% 16%;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, var(--paper-light));
   color: var(--accent-dark);
   text-align: center;
   background: linear-gradient(140deg, var(--paper-light), var(--panel));
   box-shadow: .65cqw 1.45cqw 2.4cqw color-mix(in srgb, var(--accent-dark) 18%, transparent);
   transform: rotate(-3deg);
 }
+.story-note::before {
+  position: absolute;
+  inset: 1.8cqw;
+  border: .55cqw double var(--line);
+  content: "";
+  pointer-events: none;
+}
 .story-note summary {
   display: grid;
   place-items: center;
-  min-height: 24cqw;
+  min-height: 26cqw;
   padding: 4.5cqw 2.8cqw;
   list-style: none;
   cursor: pointer;
