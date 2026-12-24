@@ -210,7 +210,7 @@
 }
 .snapshot-strip img + img { margin-top: 1.4cqw; }
 
-.reply-envelope {
+.reply-card {
   position: absolute;
   top: 7cqw;
   right: 6.7%;
@@ -218,55 +218,67 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 13cqw;
+  justify-content: center;
+  gap: 1.05cqw;
   width: 63%;
   height: 37cqw;
-  padding-top: 4.4cqw;
-  border-radius: 1px;
+  padding: 2.7cqw 4cqw;
+  border: 1px solid #e8dfcb;
   color: var(--envelope-ink);
   background:
-    linear-gradient(144deg, transparent 49.4%, var(--envelope-line) 50%, transparent 50.6%) right bottom / 50% 64% no-repeat,
-    linear-gradient(216deg, transparent 49.4%, var(--envelope-line) 50%, transparent 50.6%) left bottom / 50% 64% no-repeat,
-    linear-gradient(155deg, var(--envelope-dark), var(--envelope-light));
+    radial-gradient(ellipse at 32% 19%, #fffcf6, transparent 80%),
+    linear-gradient(145deg, #fff9ed, #f8efdc);
   box-shadow: .9cqw 1.7cqw 2.8cqw color-mix(in srgb, var(--accent-dark) 28%, transparent);
   text-decoration: none;
   transform: rotate(5deg);
   transition: transform 180ms;
 }
-.reply-envelope:hover { transform: rotate(2deg) translateY(-3px); }
-.reply-envelope::before, .reply-envelope::after {
+.reply-card:hover { transform: rotate(2deg) translateY(-3px); }
+.reply-card::before {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 65%;
+  inset: 1.8cqw;
+  border: .55cqw double #b39a53;
   content: "";
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  pointer-events: none;
 }
-.reply-envelope::before {
-  background: repeating-linear-gradient(130deg, var(--envelope-dark) 0 2px, var(--envelope-line) 3px 4px, var(--envelope-dark) 5px 7px);
-}
-.reply-envelope::after {
-  inset: 0 1.4cqw auto;
-  width: auto;
-  height: 61%;
-  background: linear-gradient(165deg, var(--envelope-light), var(--envelope-dark));
-}
-.reply-envelope span { z-index: 1; }
-.reply-seal {
+.reply-card-corner {
   position: absolute;
-  top: 59%;
-  left: 50%;
+  z-index: 1;
+  width: 4.2cqw;
+  height: 4.2cqw;
   display: grid;
   place-items: center;
-  width: 7cqw;
-  height: 7cqw;
-  transform: translate(-50%, -50%);
-  border: 1px solid var(--wax-dark);
-  border-radius: 46% 53% 54% 45%;
-  color: var(--wax-ink);
-  background: radial-gradient(circle at 33% 29%, var(--paper-light), var(--wax-light) 48%, var(--wax-dark));
-  font-size: 3.4cqw;
+  font: 400 clamp(.75rem, 3.8cqw, 1.5rem)/1 Georgia, serif;
+  color: #9d8042;
+  background: #fff9ee;
+  pointer-events: none;
+}
+.reply-card .corner-tl { top: 1.8cqw; left: 1.8cqw; transform: rotate(45deg); }
+.reply-card .corner-tr { top: 1.8cqw; right: 1.8cqw; transform: rotate(135deg); }
+.reply-card .corner-bl { bottom: 1.8cqw; left: 1.8cqw; transform: rotate(-45deg); }
+.reply-card .corner-br { bottom: 1.8cqw; right: 1.8cqw; transform: rotate(-135deg); }
+.reply-card-monogram {
+  display: block;
+  flex: 0 0 10.4cqw;
+  width: 17.1cqw;
+  background: linear-gradient(150deg, #a98437, #98732c 65%, #c1a35c);
+  -webkit-mask: url("./assets/wax-monogram.webp") center / 100% auto no-repeat;
+  mask: url("./assets/wax-monogram.webp") center / 100% auto no-repeat;
+}
+.reply-card .scrapbook-script {
+  font-size: clamp(1.35rem, 6.8cqw, 2.75rem);
+  line-height: 1;
+}
+.reply-card .scrapbook-caption {
+  font-size: clamp(.55rem, 2.3cqw, .85rem);
+  letter-spacing: .11em;
+}
+.reply-card-deadline {
+  display: block;
+  color: var(--envelope-ink);
+  font: 500 clamp(.5rem, 2.1cqw, .8rem)/1.2 var(--display);
+  letter-spacing: .065em;
+  text-transform: uppercase;
 }
 
 .scrapbook-story { min-height: 50cqw; }
@@ -285,13 +297,18 @@
 }
 .story-note summary {
   display: grid;
-  gap: 2.15cqw;
-  padding: 6.2cqw 5.2cqw 5.2cqw;
+  place-items: center;
+  min-height: 24cqw;
+  padding: 4.5cqw 2.8cqw;
   list-style: none;
   cursor: pointer;
 }
+.story-note summary .scrapbook-script {
+  font-size: clamp(1.1rem, 6.1cqw, 2.55rem);
+  white-space: nowrap;
+}
 .story-note summary::-webkit-details-marker { display: none; }
-.story-note summary:hover .scrapbook-caption { text-decoration: underline; text-underline-offset: .27em; }
+.story-note summary:hover .scrapbook-script { color: var(--accent); }
 .story-note p {
   padding: 0 3cqw 3cqw;
   color: var(--muted);

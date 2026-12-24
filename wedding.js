@@ -67,7 +67,8 @@ window.WEDDING = {
     { title: "Arrival", description: "Please arrive a little early so we can start the ceremony together." },
   ],
 
-  rsvpDeadline: "Kindly reply by January 15, 2027.",
+  rsvpDeadline: "Kindly reply by January 10, 2027.",
+  rsvpCardDeadline: "By January 10, 2027",
   // Paste the published Google Forms responder link here when it’s ready.
   rsvpUrl: "https://forms.gle/RPNsjZT8pfL4acZ16",
 
