@@ -36,13 +36,28 @@ window.WEDDING = {
   ],
 
   entourage: [
-    { role: "Parents of the couple", names: ["Parents’ names to come"] },
-    { role: "Principal sponsors", names: ["Sponsors’ names to come"] },
-    { role: "Secondary sponsors", names: ["Names to come"] },
-    { role: "Best Man", names: ["Name to come"] },
-    { role: "Maid of Honor", names: ["Name to come"] },
-    { role: "Groomsmen", names: ["Names to come"] },
-    { role: "Bridesmaids", names: ["Names to come"] },
+    { role: "Parents of the Groom", names: ["Mr. Rogelio Cardenas", "Mrs. Ma. Theresa Cardenas"] },
+    { role: "Parents of the Bride", names: ["Mr. Emmanuel Reyes", "Mrs. Isabel Reyes"] },
+    { role: "Principal Sponsors", wide: true, entries: [
+      { names: ["Atty. Luis Climaco", "Mrs. Bernadette Climaco"] },
+      { names: ["Mr. Rodolfo Paragas", "Mrs. Mercy Paragas"] },
+      { names: ["Mr. Pilardo Sebastian Reyes", "Mrs. Georgina Daisy Saavedra Reyes"] },
+    ] },
+    { role: "Secondary Sponsors", wide: true, entries: [
+      { label: "To Light Our Path", names: ["Mr. Francis Ching", "Mrs. Angelee Ching"] },
+      { label: "To Bind Us Together", names: ["Atty. Jan Ceasar Climaco", "Atty. Mia Marielle Climaco"] },
+      { label: "To Clothe Us as One", names: ["Mr. Richard Hart Paragas", "Mrs. Christine Paragas"] },
+    ] },
+    { role: "Best Man", names: ["Mr. Mubrick Ibrahim"] },
+    { role: "Maid of Honor", names: ["Ms. Alicel Aragones"] },
+    { role: "Groomsmen", names: ["Mr. Jasser Dawabi", "Mr. Junrey Gemarino", "Mr. Jorace Martini Dayrit", "Mr. Al-Zharidz Indanan", "Mr. Mark Peter Uy"] },
+    { role: "Bridesmaids", names: ["Ms. Lyka Calago", "Ms. Myles Singson", "Ms. Nathalie Kriscel Millevo", "Ms. Nikka Leana Millamena", "Ms. Jesamae Cristobal"] },
+    { role: "Bearers", entries: [
+      { label: "Ring Bearer", names: ["Ethan Caesar Ching"] },
+      { label: "Coin Bearer", names: ["Richard Hart P. Paragas Jr."] },
+      { label: "Bible Bearer", names: ["Ethan Caesar Ching"] },
+    ] },
+    { role: "Flower Girls", names: ["Franz Angelic Ching", "Dlelaman Hae Paragas", "Celestine Grace Basa"] },
   ],
 
   attire: [

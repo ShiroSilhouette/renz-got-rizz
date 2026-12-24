@@ -99,8 +99,20 @@
     }
 
     for (const group of wedding.entourage) {
-      const item = element("article");
-      item.append(element("h3", group.role), ...group.names.map((name) => element("p", name)));
+      const item = element("article", "", group.wide ? "entourage-wide" : "");
+      item.append(element("h3", group.role));
+      if (group.entries) {
+        const entries = element("div", "", "entourage-entries");
+        for (const entry of group.entries) {
+          const row = element("div", "", "entourage-entry");
+          if (entry.label) row.append(element("h4", entry.label));
+          row.append(...entry.names.map((name) => element("p", name)));
+          entries.append(row);
+        }
+        item.append(entries);
+      } else {
+        item.append(...group.names.map((name) => element("p", name)));
+      }
       select("[data-entourage]").append(item);
     }
 
