@@ -418,36 +418,20 @@ section[id] { scroll-margin-top: 24px; }
 }
 
 /* Gift Guide */
+.notes-grid {
+  grid-template-columns: minmax(0, 1fr); text-align: center;
+  max-width: 963px; margin-inline: auto;
+}
+.notes-grid p { max-width: 74ch; margin-inline: auto; text-wrap: balance; }
+.gift-frame {
+  margin: 24px auto 8px; padding: clamp(5px, 1.6vw, 17px);
+  border: 1px solid var(--line); background: white;
+}
+#gift-codes { display: block; margin: auto; width: min(100%, 927px); height: auto; }
 .gift-action {
-  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-  margin-top: 16px; padding: 9px 18px; min-height: 44px; cursor: pointer;
-  font: 600 1.18rem/1.2 var(--display); color: var(--ink); background: var(--paper-light);
-  border: 1px solid var(--wax-dark); border-radius: 3px; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
+  color: var(--accent-dark); font: 600 .8rem/1.3 var(--body);
+  text-transform: uppercase; letter-spacing: .13em; text-decoration: none;
 }
-.gift-action:hover { background: var(--paper-deep); }
-.gift-action span { font: 1.3rem/1 var(--body); }
-#gift-options {
-  width: min(1060px, calc(100% - 20px)); max-width: none; max-height: 90dvh;
-  margin: auto; padding: clamp(32px, 4vw, 50px) clamp(14px, 5vw, 60px);
-  text-align: center; color: var(--ink); background: var(--paper-light);
-  border: 4px double var(--wax-dark); outline: 6px solid var(--paper-light);
-  box-shadow: 0 15px 48px #30294140; overscroll-behavior: contain;
-}
-#gift-options::backdrop { background: rgb(48 41 65 / 45%); backdrop-filter: blur(4px); }
-html:has(#gift-options[open]) { overflow: hidden; }
-.gift-close {
-  position: absolute; right: 5px; top: 5px; width: 44px; height: 44px; border: none;
-  background: transparent; color: var(--ink); cursor: pointer; font: 1.8rem/1 var(--body);
-}
-.gift-mark {
-  width: clamp(86px, 14vw, 148px); aspect-ratio: 1.4; margin: 0 auto 10px;
-  background: var(--wax-dark);
-  -webkit-mask: url("./assets/wax-monogram.webp") center / cover no-repeat;
-  mask: url("./assets/wax-monogram.webp") center / cover no-repeat;
-}
-#gift-title { font-size: clamp(2.4rem, 6vw, 4.75rem); line-height: 1; }
-#gift-codes { margin: clamp(20px, 3vw, 35px) auto 8px; width: min(100%, 927px); height: auto; }
-#gift-options p { color: var(--accent); margin-top: 22px; font: italic 500 clamp(1.15rem, 3vw, 1.7rem)/1.2 var(--display); }
-@media (max-width: 600px) {
-  .notes-grid { grid-template-columns: minmax(0, 1fr); }
-}
+.gift-action:hover { text-decoration: underline; }
+.gift-action span { font-size: 1.2rem; }
