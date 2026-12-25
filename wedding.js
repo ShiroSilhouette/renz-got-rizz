@@ -53,7 +53,7 @@ window.WEDDING = {
     { role: "Best Man", names: ["Mr. Mubrick Ibrahim"] },
     { role: "Maid of Honor", names: ["Ms. Alicel Aragones"] },
     { role: "Groomsmen", names: ["Mr. Jasser Dawabi", "Mr. Junrey Gemarino", "Mr. Jorace Martini Dayrit", "Mr. Al-Zharidz Indanan", "Mr. Mark Peter Uy"] },
-    { role: "Bridesmaids", names: ["Ms. Lyka Calago", "Ms. Myles Singson", "Ms. Nathalie Kriscel Millevo", "Ms. Nikka Leana Millamena", "Ms. Jesamae Cristobal"] },
+    { role: "Bridesmaids", names: ["Ms. Lyka Calago", "Ms. Myles Joy Singson", "Ms. Nathalie Kriscel Millevo", "Ms. Nikka Leana Millamena", "Ms. Jesamae Cristobal"] },
     { role: "Bearers", entries: [
       { label: "Ring Bearer", names: ["Ethan Caesar Ching"] },
       { label: "Coin Bearer", names: ["Richard Hart P. Paragas Jr."] },
