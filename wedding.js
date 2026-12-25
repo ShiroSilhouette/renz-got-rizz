@@ -90,7 +90,7 @@ window.WEDDING = {
     main: { file: "main-couple-photo.jpg", alt: "A couple celebrating their wedding", position: "50% 42%" },
     snapshot: { file: "invitation-snapshot.jpg", alt: "A quiet moment together", position: "50% 47%" },
     secondSnapshot: { file: "second-invitation-snapshot.jpg", alt: "A couple walking together outdoors", position: "50% 70%" },
-    keepsake: { file: "invitation-keepsake.jpg", alt: "Wedding rings arranged among pale roses", position: "48% 47%" },
+    keepsake: { file: "keepsake-hands.webp", alt: "Renz and Rizzle holding hands, with the engagement ring visible", position: "50% 60%" },
     event: { file: "wedding-details.jpg", alt: "The couple together outdoors", position: "50% 50%" },
     banner: { file: "details-banner.jpg", alt: "A moment from the wedding day", position: "50% 100%" },
     ceremony: { file: "ceremony.jpg", alt: "Sample ceremony setting", position: "50% 50%" },
