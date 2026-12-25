@@ -74,7 +74,7 @@ window.WEDDING = {
 
   notes: [
     { title: "Gift Guide", giftOptions: true, description: "With all that we have, we’ve been blessed. Your presence is our greatest gift. Should you wish to contribute further, a gift of cash towards our future together would be deeply appreciated." },
-    { title: "Arrival and Parking", description: "Please arrive a little early so we can start the ceremony together." },
+    { title: "Arrival and Parking", description: "Please arrive a little early so we can begin the ceremony together. Parking at the venue may be limited on our wedding day, but additional parking is available near Bahay Bulilit Day Care Center. You may drop off your companions at the venue before heading to the nearby parking area." },
   ],
 
   rsvpDeadline: "Kindly reply by January 10, 2027.",
