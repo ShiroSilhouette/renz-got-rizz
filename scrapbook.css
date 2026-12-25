@@ -342,3 +342,6 @@
 .signoff-names { font: 400 clamp(1.5rem, 6.5cqw, 2.45rem)/1 var(--script); }
 .scrapbook-signoff .close-invitation { padding: 10px 4px; font-size: clamp(.59rem, 2cqw, .68rem); }
 .scrapbook-signoff .close-invitation:focus-visible { outline-color: var(--paper-light); }
+
+/* Opening the envelope moves focus to this non-interactive heading. */
+#invite-title:focus { outline: none; }
