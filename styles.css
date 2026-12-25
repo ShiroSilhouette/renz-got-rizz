@@ -420,14 +420,14 @@ section[id] { scroll-margin-top: 24px; }
 /* Gift Guide */
 .notes-grid {
   grid-template-columns: minmax(0, 1fr); text-align: center;
-  max-width: 963px; margin-inline: auto;
+  max-width: 1053px; margin-inline: auto;
 }
 .notes-grid p { max-width: 74ch; margin-inline: auto; text-wrap: balance; }
 .gift-frame {
   margin: 24px auto 8px; padding: clamp(5px, 1.6vw, 17px);
   border: 1px solid var(--line); background: white;
 }
-#gift-codes { display: block; margin: auto; width: min(100%, 927px); height: auto; }
+#gift-codes { display: block; margin: auto; width: min(100%, 1017px); height: auto; }
 .gift-action {
   display: inline-flex; align-items: center; gap: 9px; min-height: 44px;
   color: var(--accent-dark); font: 600 .8rem/1.3 var(--body);

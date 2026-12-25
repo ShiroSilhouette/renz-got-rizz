@@ -76,7 +76,7 @@ window.WEDDING = {
   ],
 
   notes: [
-    { title: "Gift Guide", giftOptions: true, description: "Your presence on our special day is the greatest gift we could ask for. Should you wish to bless us with a gift, we would greatly appreciate a monetary contribution instead of physical presents as we begin our new chapter together." },
+    { title: "Gift Guide", giftOptions: true, description: "With all that we have, we’ve been blessed. Your presence is our greatest gift. Should you wish to contribute further, a gift of cash towards our future together would be deeply appreciated." },
     { title: "Arrival and Parking", description: "Please arrive a little early so we can start the ceremony together." },
   ],
 
