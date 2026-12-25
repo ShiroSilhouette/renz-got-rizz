@@ -300,14 +300,7 @@ section[id] { scroll-margin-top: 24px; }
 .venue-card .text-link { display: inline-block; padding: 12px 4px 4px; color: var(--accent-dark); }
 
 .timeline .two-column > div:first-child { container-type: inline-size; }
-.timeline #timeline-title {
-  margin: 0;
-  text-align: center;
-  text-transform: uppercase;
-  font: 400 min(12cqw, 4rem)/1.08 var(--display);
-  letter-spacing: .095em;
-}
-.timeline #timeline-title em { display: block; font-style: normal; color: inherit; }
+.timeline #timeline-title { margin: 0; text-align: center; }
 .timeline-list {
   list-style: none;
   background: linear-gradient(var(--ink), var(--ink)) center / 1px 100% no-repeat;
