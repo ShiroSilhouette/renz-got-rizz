@@ -2,7 +2,7 @@
   "use strict";
 
   const wedding = window.WEDDING;
-  const base = document.body.dataset.base;
+  let base = document.body.dataset.base;
   const select = (selector) => document.querySelector(selector);
   const copy = { ...wedding, names: `${wedding.partnerOne} & ${wedding.partnerTwo}` };
 
@@ -20,11 +20,13 @@
     img.style.objectPosition = position;
   }
 
-  for (const node of document.querySelectorAll("[data-copy]")) {
-    node.textContent = copy[node.dataset.copy];
-  }
-  for (const img of document.querySelectorAll("[data-photo]")) {
-    setPhoto(img, img.dataset.photo);
+  function fillPage() {
+    for (const node of document.querySelectorAll("[data-copy]")) {
+      node.textContent = copy[node.dataset.copy];
+    }
+    for (const img of document.querySelectorAll("[data-photo]")) {
+      setPhoto(img, img.dataset.photo);
+    }
   }
 
   function setupInvitation() {
@@ -58,7 +60,7 @@
         }, reducedMotion.matches ? 0 : 920);
       });
     }
-    window.addEventListener("hashchange", () => render(location.hash === "#invitation"));
+    window.addEventListener("hashchange", () => { if (cover.isConnected) render(location.hash === "#invitation"); });
     render(location.hash === "#invitation");
   }
 
@@ -238,12 +240,111 @@
     showPosition(0);
   }
 
-  if (select("#cover")) {
-    setupInvitation();
-  } else {
+  function setupMusic() {
+    const audio = select("#details-music");
+    const button = select("#music-toggle");
+    if (!audio || !button) return;
+    const key = "rr-details-music-paused";
+    let off = false;
+    try { off = sessionStorage.getItem(key) === "yes"; } catch {}
+    let timer;
+    function sync() {
+      const active = !off && !audio.paused && !audio.ended;
+      button.toggleAttribute("data-playing", active);
+      button.textContent = active ? "❚❚" : "♫";
+      button.title = active ? "Pause music" : "Play music";
+      button.setAttribute("aria-label", button.title);
+    }
+    function volume(value) {
+      try { audio.volume = value; } catch {}
+    }
+    function ramp(target, duration) {
+      clearInterval(timer);
+      const start = performance.now();
+      const from = audio.volume;
+      timer = setInterval(() => {
+        const progress = Math.min(1, (performance.now() - start) / duration);
+        volume(from + (target - from) * progress);
+        if (progress >= 1) {
+          clearInterval(timer);
+          if (off) audio.pause();
+        }
+      }, 25);
+    }
+    function play() {
+      const resume = audio.currentTime > 0;
+      if (!resume) volume(0.4);
+      else if (audio.paused) volume(0);
+      audio.play().catch(sync);
+      if (resume) ramp(0.4, 2000);
+    }
+    for (const type of ["play", "pause", "ended"]) audio.addEventListener(type, sync);
+    audio.addEventListener("error", () => { button.hidden = true; });
+    button.addEventListener("click", () => {
+      off = !off && !audio.paused;
+      try { sessionStorage.setItem(key, off ? "yes" : "no"); } catch {}
+      if (off) ramp(0, 1000);
+      else play();
+      sync();
+    });
+    button.hidden = false;
+    if (!off) play();
+    sync();
+  }
+
+  function showDetails() {
+    setupMusic();
     document.title = `${copy.names} · Wedding Details`;
     populateDetails();
     setupCountdown();
     setupGallery();
+  }
+
+  function prepareDetails() {
+    // Prepare the markup in advance so play() runs in the original tap.
+    const url = new URL("./details/", location.href);
+    const home = location.pathname;
+    fetch(url).then(response => {
+      if (!response.ok) throw new Error("Details unavailable");
+      return response.text();
+    }).then(markup => {
+      const page = new DOMParser().parseFromString(markup, "text/html");
+      const style = page.querySelector("#music-style");
+      if (!style || !page.querySelector("#details-music") || !page.querySelector("#rsvp")) return;
+      page.body.querySelectorAll("script").forEach(script => script.remove());
+      for (const link of document.querySelectorAll('a[href^="./details/"]')) {
+        link.addEventListener("click", event => {
+          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const destination = link.href;
+          event.preventDefault();
+          try {
+            history.pushState(null, "", destination);
+            window.addEventListener("popstate", () => {
+              if (location.pathname === home) location.reload();
+            });
+            document.head.append(document.importNode(style, true));
+            document.body.replaceWith(document.importNode(page.body, true));
+            base = document.body.dataset.base;
+            fillPage();
+            showDetails();
+            const target = select(location.hash === "#rsvp" ? "#rsvp" : "main");
+            target.tabIndex = -1;
+            target.focus({ preventScroll: true });
+            if (location.hash === "#rsvp") target.scrollIntoView({ behavior: "instant" });
+            else window.scrollTo({ top: 0, behavior: "instant" });
+          } catch {
+            location.replace(destination);
+          }
+        });
+      }
+    }).catch(() => { /* Standard links still work without prefetch. */ });
+  }
+
+  fillPage();
+  if (select("#cover")) {
+    setupInvitation();
+    prepareDetails();
+  } else {
+    showDetails();
   }
 })();
