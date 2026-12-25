@@ -446,7 +446,11 @@ section[id] { scroll-margin-top: 24px; }
 }
 @media (max-width: 760px) {
   .gift-frame { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .gift-frame a { max-width: 100%; }
+  .gift-frame a { max-width: 100%; overflow: hidden; }
+  /* Offset the unequal white margins inside the original PNGs. */
+  .gift-frame a:nth-child(1) img { transform: translateX(-4.784%); }
+  .gift-frame a:nth-child(2) img { transform: translateX(-0.702%); }
+  .gift-frame a:nth-child(3) img { transform: translateX(5.031%); }
 }
 .cover h1 span { font-size: .48em; letter-spacing: -.05em; font-style: italic; color: var(--accent); }
 .cover h1 em { margin-top: .14em; }
