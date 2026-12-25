@@ -330,10 +330,26 @@ section[id] { scroll-margin-top: 24px; }
 .rsvp { padding: clamp(58px, 9vw, 110px) 0; text-align: center; color: var(--paper-light); background: var(--accent-dark); }
 .rsvp .section-heading em { color: var(--paper-deep); }
 .rsvp p { margin: 16px 0 20px; }
-.rsvp-button { color: var(--accent-dark); background: var(--paper-light); }
-.rsvp-button:hover { background: var(--paper-deep); }
-.rsvp-button:focus-visible { outline-color: var(--paper-light); }
-.rsvp-status { margin-bottom: 0 !important; font-size: .85rem; }
+.reply-form {
+  margin: 28px auto 0; width: min(100%, 440px); padding: clamp(22px, 5vw, 38px);
+  color: var(--ink); background: var(--paper-light); border: 4px double var(--line);
+  box-shadow: 0 12px 28px #21193429; text-align: left;
+}
+.reply-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.reply-form legend, .reply-form label[for] { padding: 0; font: 600 1.5rem/1.2 var(--display); }
+.reply-form #guest-name {
+  display: block; margin: 10px 0 22px; width: 100%; padding: 12px;
+  background: white; color: var(--ink); font: 1rem var(--body); border: 1px solid var(--line);
+}
+.reply-form fieldset fieldset label {
+  display: flex; align-items: center; gap: 10px; padding: 12px; min-height: 48px;
+  margin-top: 9px; background: var(--paper); font-size: .94rem; cursor: pointer;
+}
+.reply-form label:has(:checked) { background: var(--paper-deep); outline: 1px solid var(--accent); }
+.reply-form input[type=radio] { margin: 0; accent-color: var(--accent-dark); width: 18px; height: 18px; flex: none; }
+.reply-form .button { margin-top: 22px; width: 100%; justify-content: center; }
+.reply-form [role=status]:not(:empty) { margin-top: 12px; text-align: center; line-height: 1.5; }
+.reply-form [data-another] { display: block; margin: 12px auto 0; border: none; background: none; text-decoration: underline; color: var(--accent-dark); cursor: pointer; padding: 10px; }
 
 .gallery { text-align: center; }
 .carousel { max-width: 920px; margin: clamp(25px, 5vw, 48px) auto 0; }

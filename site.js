@@ -142,17 +142,57 @@
       select("[data-swatches]").append(item);
     }
 
-    const rsvp = select("[data-rsvp-link]");
-    const preview = select("[data-rsvp-preview]");
-    if (wedding.rsvpUrl) {
-      rsvp.href = wedding.rsvpUrl;
-      rsvp.hidden = false;
-      preview.hidden = true;
-    } else {
-      preview.addEventListener("click", () => {
-        select("[data-rsvp-status]").hidden = false;
-      });
-    }
+    const form = select(".reply-form");
+    if (!form) return;
+    const fields = form.querySelector("fieldset");
+    const guest = form.elements.names;
+    const status = form.querySelector("[role=status]");
+    const another = form.querySelector("[data-another]");
+    guest.addEventListener("input", () => guest.setCustomValidity(""));
+    another.addEventListener("click", () => {
+      form.reset();
+      status.textContent = "";
+      another.hidden = true;
+      fields.hidden = false;
+      guest.focus();
+    });
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (fields.disabled || fields.hidden) return;
+      guest.value = guest.value.trim().replace(/ +/g, " ");
+      if (!/^[\p{L}][\p{L}\p{M} .’'-]*$/u.test(guest.value)) {
+        guest.setCustomValidity("Enter one full name using letters, spaces, periods, apostrophes or hyphens.");
+        guest.reportValidity();
+        return;
+      }
+      const body = new URLSearchParams(new FormData(form));
+      fields.disabled = true;
+      status.textContent = "Sending your RSVP…";
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 30000);
+      try {
+        const result = await fetch(wedding.rsvpUrl, {
+          method: "POST", body, credentials: "omit", signal: controller.signal
+        });
+        if (!result.ok) throw Error("Submission unavailable");
+        const data = await result.json();
+        if (data.ok !== true) {
+          status.textContent = "We couldn’t save your RSVP. Please contact Renz or Rizzle.";
+          return;
+        }
+        fields.hidden = true;
+        status.textContent = body.get("attendance") === "yes"
+          ? "RSVP received! We can’t wait to celebrate with you."
+          : "RSVP received. We’ll miss you and appreciate you letting us know.";
+        another.hidden = false;
+      } catch {
+        status.textContent = "We couldn’t confirm your RSVP. Please check with Renz or Rizzle before submitting again.";
+      } finally {
+        clearTimeout(timer);
+        fields.disabled = false;
+      }
+    });
+    fields.disabled = false;
   }
 
   function setupCountdown() {

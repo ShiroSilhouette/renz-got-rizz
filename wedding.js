@@ -82,8 +82,7 @@ window.WEDDING = {
 
   rsvpDeadline: "Kindly reply by January 10, 2027.",
   rsvpCardDeadline: "By January 10, 2027",
-  // Paste the published Google Forms responder link here when it’s ready.
-  rsvpUrl: "https://forms.gle/RPNsjZT8pfL4acZ16",
+  rsvpUrl: "https://script.google.com/macros/s/AKfycbz2OR8Eey2Uz3ve57K4H-A0DV9DaAl5g2fGiqsZ2kiBK22QG4o5hZD9MQ0sDF5KEJPL/exec",
 
   // Upload replacements to assets/photos/ using these names, or change file below.
   // Adjust position to move the crop, e.g. "50% 25%" shows more of the top.
