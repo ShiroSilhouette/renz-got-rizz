@@ -267,6 +267,11 @@
 
 .scrapbook-story { min-height: 50cqw; }
 .story-note {
+  display: grid;
+  place-items: center;
+  min-height: 26cqw;
+  padding: 4.5cqw 2.8cqw;
+  transition: transform 180ms;
   position: relative;
   z-index: 1;
   width: 57%;
@@ -285,24 +290,10 @@
   content: "";
   pointer-events: none;
 }
-.story-note summary {
-  display: grid;
-  place-items: center;
-  min-height: 26cqw;
-  padding: 4.5cqw 2.8cqw;
-  list-style: none;
-  cursor: pointer;
-}
-.story-note summary .scrapbook-script {
+.story-note:hover { transform: rotate(0deg) translateY(-3px); }
+.story-note .scrapbook-script {
   font-size: clamp(1.1rem, 6.1cqw, 2.55rem);
   white-space: nowrap;
-}
-.story-note summary::-webkit-details-marker { display: none; }
-.story-note summary:hover .scrapbook-script { color: var(--accent); }
-.story-note p {
-  padding: 0 3cqw 3cqw;
-  color: var(--muted);
-  font-size: clamp(.65rem, 2.4cqw, .9rem);
 }
 
 .story-flowers {
