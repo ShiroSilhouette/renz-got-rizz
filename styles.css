@@ -285,7 +285,7 @@ section[id] { scroll-margin-top: 24px; }
 .event-list dt { color: var(--accent-dark); font-size: .66rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
 .event-list dd { margin-top: 4px; font: 600 clamp(1.12rem, 2.1vw, 1.48rem)/1.15 var(--display); }
 
-.wide-photo img { width: 100%; height: max(clamp(160px, 38vw, 450px), 20vw); object-fit: cover; }
+.wide-photo img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
 .venues .section-heading, .notes .section-heading, .entourage .section-heading, .attire .section-heading, .gallery .section-heading { text-align: center; }
 .venue-grid, .attire-grid, .notes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 4.3vw, 55px); margin-top: clamp(25px, 5vw, 48px); }
 .venue-card { min-width: 0; padding-bottom: 20px; border-bottom: 1px solid var(--line); text-align: center; }
