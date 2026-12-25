@@ -27,7 +27,5 @@ console.log(`Built ${fileURLToPath(output)} with ${photos.length} gallery photos
 
 // Serve the same invitation at a separate, self-canonical sharing URL.
 const invitation = await readFile(new URL("index.html", output), "utf8");
-const sharePage = invitation.replace(/(<meta property="og:url" content="[^"]+\/)"\s*>/, '$1invite.html">')
-  .replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
-  .replaceAll('wedding-preview.png', 'wedding-share.jpg');
+const sharePage = invitation.replace(/(<meta property="og:url" content="[^"]+\/)"\s*>/, '$1invite.html">');
 await writeFile(new URL("invite.html", output), sharePage);
