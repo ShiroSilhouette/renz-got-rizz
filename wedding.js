@@ -97,6 +97,6 @@ window.WEDDING = {
     bannerRight: { file: "details-veil.webp", alt: "Renz looking at Rizzle over her white veil", position: "50% 50%" },
     ceremony: { file: "ceremony.jpg", alt: "Sample ceremony setting", position: "50% 50%" },
     reception: { file: "reception.jpg", alt: "Sample reception setting", position: "50% 60%" },
-    timeline: { file: "wedding-timeline.jpg", alt: "A couple sharing a moment", position: "50% 47%" },
+    timeline: { file: "wedding-timeline.webp", alt: "Renz and Rizzle walking hand in hand", position: "39% 50%" },
   },
 };
