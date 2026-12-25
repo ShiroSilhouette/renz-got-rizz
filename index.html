@@ -26,7 +26,7 @@
   <link rel="stylesheet" href="./scrapbook.css?v=invite-title-20261225">
   <script src="./wedding.js?v=parking-20261225" defer></script>
   <script src="./gallery-index.js" defer></script>
-  <script src="./site.js?v=rsvp-noon-20270111" defer></script>
+  <script src="./site.js?v=shared-player-1" defer></script>
 <style>
 /* Pressed monogram follows the wax's lighting and shadows. */
 .wax .wax-monogram {
@@ -67,6 +67,24 @@
     35%, 100% { box-shadow: 0 0 0 .45em #917cad00; }
   }
 }
+    #music-toggle {
+      position: fixed;
+      z-index: 20;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      width: 48px;
+      height: 48px;
+      border: 1px solid var(--wax-dark);
+      border-radius: 50%;
+      background: var(--paper-light);
+      color: var(--accent-dark);
+      box-shadow: 0 3px 14px #30294126;
+      cursor: pointer;
+      padding: 0;
+      font: 600 22px/1 var(--body);
+    }
+    #music-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    #music-toggle[data-playing] { font-size: 16px; }
 </style>
 </head>
 <body class="invitation-page" data-base="./">
@@ -160,6 +178,9 @@
     </section>
     <noscript><p class="noscript">You can <a href="./details/">go to the wedding details</a> if the envelope doesn’t open.</p></noscript>
   </main>
+  <audio id="details-music" src="./assets/website-audio.mp3?v=fade-20261225" loop preload="none"></audio>
+  <button id="music-toggle" type="button" hidden aria-label="Play music" title="Play music">♫</button>
+
 </body>
 </html>
 

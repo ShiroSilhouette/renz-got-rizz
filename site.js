@@ -69,6 +69,7 @@
     function render(open, animate = false) {
       clearTimeout(revealTimer);
       cover.classList.remove("is-opening");
+      music.visible(open);
       cover.hidden = open;
       invitation.hidden = !open;
       invitation.classList.toggle("is-revealed", animate);
@@ -84,6 +85,7 @@
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         if (cover.classList.contains("is-opening")) return;
+        music.visible(true);
         cover.classList.add("is-opening");
         revealTimer = window.setTimeout(() => {
           window.history.pushState(null, "", "#invitation");
@@ -93,6 +95,7 @@
     }
     window.addEventListener("hashchange", () => { if (cover.isConnected) render(location.hash === "#invitation"); });
     render(location.hash === "#invitation");
+    return render;
   }
 
   function populateDetails() {
@@ -325,6 +328,8 @@
     let off = false;
     try { off = sessionStorage.getItem(key) === "yes"; } catch {}
     let timer;
+    let shown = false;
+    audio.src = audio.src; // Resolve once before history navigation changes the base URL.
     function sync() {
       const active = !off && !audio.paused && !audio.ended;
       button.toggleAttribute("data-playing", active);
@@ -364,63 +369,103 @@
       else play();
       sync();
     });
-    button.hidden = false;
-    if (!off) play();
     sync();
+    return {
+      visible(show) {
+        if (show === shown) return;
+        shown = show;
+        button.hidden = !show || !!audio.error;
+        if (!show) {
+          clearInterval(timer);
+          audio.pause();
+        } else if (!off) play();
+      },
+      retry() {
+        if (shown && !off && audio.paused) play();
+      }
+    };
   }
 
   function showDetails() {
-    setupMusic();
+    music.visible(true);
     document.title = `${copy.names} · Wedding Details`;
     populateDetails();
     setupCountdown();
     setupGallery();
   }
 
-  function prepareDetails() {
-    // Prepare the markup in advance so play() runs in the original tap.
-    const url = new URL("./details/", location.href);
+  function prepareDetails(renderHome) {
     const home = location.pathname;
-    fetch(url).then(response => {
-      if (!response.ok) throw new Error("Details unavailable");
-      return response.text();
-    }).then(markup => {
-      const page = new DOMParser().parseFromString(markup, "text/html");
+    const url = new URL("./details/", location.href);
+    const savedHome = document.createDocumentFragment();
+    const savedDetails = document.createDocumentFragment();
+    let inDetails = false;
+    let initialized = false;
+
+    const ready = fetch(url).then(async response => {
+      if (!response.ok) throw Error("Details unavailable");
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
       const style = page.querySelector("#music-style");
-      if (!style || !page.querySelector("#details-music") || !page.querySelector("#rsvp")) return;
-      page.body.querySelectorAll("script").forEach(script => script.remove());
-      for (const link of document.querySelectorAll('a[href^="./details/"]')) {
-        link.addEventListener("click", event => {
-          if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-          const destination = link.href;
-          event.preventDefault();
-          try {
-            history.pushState(null, "", destination);
-            window.addEventListener("popstate", () => {
-              if (location.pathname === home) location.reload();
-            });
-            document.head.append(document.importNode(style, true));
-            document.body.replaceWith(document.importNode(page.body, true));
-            base = document.body.dataset.base;
-            fillPage();
-            showDetails();
-            const target = select(location.hash === "#rsvp" ? "#rsvp" : "main");
-            target.tabIndex = -1;
-            target.focus({ preventScroll: true });
-            if (location.hash === "#rsvp") target.scrollIntoView({ behavior: "instant" });
-            else window.scrollTo({ top: 0, behavior: "instant" });
-          } catch {
-            location.replace(destination);
-          }
-        });
+      if (!style || !page.querySelector("#rsvp")) throw Error("Incomplete details");
+      document.head.append(document.importNode(style, true));
+      page.body.querySelectorAll("script, #details-music, #music-toggle").forEach(node => node.remove());
+      for (const node of page.body.children) savedDetails.append(document.importNode(node, true));
+      return true;
+    }).catch(() => false);
+
+    function swap(details) {
+      if (details === inDetails) return;
+      // Keep the player connected while switching the rest of the page.
+      const outgoing = details ? savedHome : savedDetails;
+      for (const node of [...document.body.children]) {
+        if (!node.matches("#details-music, #music-toggle")) outgoing.append(node);
       }
-    }).catch(() => { /* Standard links still work without prefetch. */ });
+      document.body.prepend(details ? savedDetails : savedHome);
+      document.body.className = details ? "details-page" : "invitation-page";
+      document.body.dataset.base = base = details ? "../" : "./";
+      inDetails = details;
+      if (details && !initialized) {
+        fillPage();
+        showDetails();
+        initialized = true;
+      } else {
+        if (details) document.title = copy.names + " · Wedding Details";
+        else renderHome(location.hash === "#invitation");
+        music.visible(details || location.hash === "#invitation");
+        refreshRSVP();
+      }
+    }
+
+    window.addEventListener("popstate", () => swap(location.pathname === url.pathname));
+    document.addEventListener("click", async event => {
+      const link = event.target.closest('a[href^="./details/"], a[href="../#invitation"]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const destination = link.href;
+      const from = location.href;
+      music.retry();
+      const loaded = await ready;
+      if (from !== location.href) return;
+      if (!loaded) return location.assign(destination);
+      try {
+        history.pushState(null, "", destination);
+        swap(location.pathname === url.pathname);
+        const target = select(!inDetails ? "#invite-title" : location.hash === "#rsvp" ? "#rsvp" : "main");
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+        if (location.hash === "#rsvp") target.scrollIntoView({ behavior: "instant" });
+        else window.scrollTo({ top: 0, behavior: "instant" });
+      } catch {
+        location.replace(destination);
+      }
+    });
   }
 
+  const music = setupMusic();
   fillPage();
   if (select("#cover")) {
-    setupInvitation();
-    prepareDetails();
+    const renderHome = setupInvitation();
+    prepareDetails(renderHome);
   } else {
     showDetails();
   }
