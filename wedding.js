@@ -60,7 +60,7 @@ window.WEDDING = {
   ],
 
   attire: [
-    { title: "Guests - Attire Guide", description: "Kindly follow our suggested attire and color palette below to match our wedding theme. Strictly no casual clothes, shoes, or white-colored attire." },
+    { title: "Attire Guide for Guests Only", description: "Please follow the attire guide and color palette below. Casual clothing, casual footwear, and white attire are not permitted." },
   ],
   // These swatches use the palette in theme.css. A hex value can override a swatch.
   swatches: [
