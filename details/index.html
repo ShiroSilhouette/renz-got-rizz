@@ -46,6 +46,10 @@
     #music-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     #music-toggle[data-playing] { font-size: 16px; }
     .details-page .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+    .rsvp-invitation { max-width: 66ch; margin: 1.75rem auto 0; line-height: 1.6; text-wrap: pretty; }
+    .rsvp-invitation p { margin: 0 0 1rem; }
+    .rsvp-invitation + [data-copy="rsvpDeadline"] { font-weight: 600; }
+    .rsvp:has(.reply-form[hidden]) .rsvp-invitation { display: none; }
   </style>
 </head>
 <body class="details-page" data-base="../">
@@ -141,6 +145,10 @@
     <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
       <div class="section-shell">
         <h2 class="section-heading" id="rsvp-title">We’d love to <em>see you there.</em></h2>
+        <div class="rsvp-invitation">
+          <p>As much as we would love to celebrate with everyone, our venue has limited seating. This invitation is exclusively for those we have personally invited. We kindly ask that you refrain from bringing plus-ones or additional guests.</p>
+          <p>Thank you for your understanding and for making our special day even more meaningful.</p>
+        </div>
         <p data-copy="rsvpDeadline">Kindly reply by January 10, 2027.</p>
         <form class="reply-form" method="post">
           <fieldset disabled>
