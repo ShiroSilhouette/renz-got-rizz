@@ -20,6 +20,36 @@
     img.style.objectPosition = position;
   }
 
+  const rsvpCloseTime = Date.parse("2027-01-11T12:00:00+08:00");
+  let rsvpTimer;
+
+  function refreshRSVP() {
+    clearTimeout(rsvpTimer);
+    const remaining = rsvpCloseTime - Date.now();
+    if (remaining > 0) {
+      rsvpTimer = setTimeout(refreshRSVP, Math.min(remaining, 86400000));
+      return false;
+    }
+    const card = select(".reply-card");
+    if (card) {
+      card.querySelector(".scrapbook-caption").textContent = "Now closed";
+      card.querySelector(".reply-card-deadline").hidden = true;
+    }
+    const form = select(".reply-form");
+    if (form && !form.hidden) {
+      form.hidden = true;
+      const title = select("#rsvp-title");
+      title.replaceChildren("RSVP is now ", element("em", "closed."));
+      const note = select('[data-copy="rsvpDeadline"]');
+      note.replaceChildren("Thank you for your responses. We look forward to celebrating our special day with you!",
+        element("br"), "For any changes or concerns, please contact Renz or Rizzle directly.");
+    }
+    return true;
+  }
+
+  window.addEventListener("pageshow", refreshRSVP);
+  document.addEventListener("visibilitychange", refreshRSVP);
+
   function fillPage() {
     for (const node of document.querySelectorAll("[data-copy]")) {
       node.textContent = copy[node.dataset.copy];
@@ -27,6 +57,7 @@
     for (const img of document.querySelectorAll("[data-photo]")) {
       setPhoto(img, img.dataset.photo);
     }
+    refreshRSVP();
   }
 
   function setupInvitation() {
@@ -158,7 +189,7 @@
     });
     form.addEventListener("submit", async event => {
       event.preventDefault();
-      if (fields.disabled || fields.hidden) return;
+      if (refreshRSVP() || fields.disabled || fields.hidden) return;
       guest.value = guest.value.trim().replace(/ +/g, " ");
       if (!/^[\p{L}][\p{L}\p{M} .’'-]*$/u.test(guest.value)) {
         guest.setCustomValidity("Enter one full name using letters, spaces, periods, apostrophes or hyphens.");
