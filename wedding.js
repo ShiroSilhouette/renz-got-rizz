@@ -31,10 +31,7 @@ window.WEDDING = {
 
   timeline: [
     { time: "2:00 PM", label: "Wedding ceremony" },
-    { time: "4:30 PM", label: "Cocktails & photos" },
-    { time: "6:00 PM", label: "Dinner & program" },
-    { time: "8:00 PM", label: "Dancing" },
-    { time: "9:00 PM", label: "Send-off" }, // Placeholder: edit the time and label.
+    { time: "6:00 PM", label: "Reception" },
   ],
 
   entourage: [
@@ -100,3 +97,4 @@ window.WEDDING = {
     timeline: { file: "wedding-timeline.webp", alt: "Renz and Rizzle walking hand in hand", position: "39% 50%" },
   },
 };
+
