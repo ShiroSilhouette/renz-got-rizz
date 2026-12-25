@@ -320,6 +320,7 @@ section[id] { scroll-margin-top: 24px; }
 .entourage-grid .entourage-entry p { margin: 3px 0 0; }
 .attire { text-align: center; }
 .attire-grid { max-width: 800px; margin-inline: auto; }
+.attire-grid article:only-child { grid-column: 1 / -1; width: min(100%, 420px); justify-self: center; }
 .attire-grid article { padding: clamp(18px, 3vw, 30px); border: 1px solid var(--line); background: var(--paper); }
 .swatches { display: flex; justify-content: center; flex-wrap: wrap; gap: clamp(5px, 2vw, 17px); padding: 0; margin: 24px 0 15px; list-style: none; }
 .swatches li { display: grid; gap: 5px; justify-items: center; min-width: 68px; color: var(--muted); font-size: .67rem; }

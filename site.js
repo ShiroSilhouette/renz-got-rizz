@@ -66,10 +66,10 @@
 
   function populateDetails() {
     const eventList = select("[data-event-list]");
-    const dateAndTime = { label: "Date & time", name: wedding.eventTimeLabel };
+    const dateAndTime = { label: "Date", name: wedding.eventTimeLabel };
     for (const entry of [dateAndTime, ...wedding.venues]) {
       const pair = element("div");
-      pair.append(element("dt", entry.label), element("dd", entry.name));
+      pair.append(element("dt", entry.label), element("dd", entry.time ? `${entry.name} · ${entry.time}` : entry.name));
       eventList.append(pair);
     }
 

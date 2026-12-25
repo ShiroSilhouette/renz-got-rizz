@@ -8,11 +8,12 @@ window.WEDDING = {
 
   // Include the time-zone offset so the countdown works for guests everywhere.
   ceremonyStarts: "2027-01-30T14:00:00+08:00",
-  eventTimeLabel: "Saturday, January 30, 2027 · 2:00 PM",
+  eventTimeLabel: "Saturday, January 30, 2027",
 
   venues: [
     {
       label: "Ceremony",
+      time: "2:00 PM",
       name: "Our Lady of the Holy Rosary Chapel",
       address: "Edwin Andrews Air Base, Sta. Maria, Zamboanga City",
       mapUrl: "https://www.google.com/maps/place/Our+Lady+of+the+Most+Holy+Rosary+Parish+Chapel/@6.9239518,122.0711007,543m/data=!3m1!1e3!4m6!3m5!1s0x325041004190a38f:0x93f00c6a58c8ccbc!8m2!3d6.9235053!4d122.0703635!16s%2Fg%2F11y4qvdmxv?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
@@ -20,6 +21,7 @@ window.WEDDING = {
     },
     {
       label: "Reception",
+      time: "6:00 PM",
       name: "New Glass House, Astoria Regency",
       address: "Pasonanca, Zamboanga City",
       mapUrl: "https://maps.app.goo.gl/4bsuVjuEbcFdGPHu6",
@@ -61,8 +63,7 @@ window.WEDDING = {
   ],
 
   attire: [
-    { title: "Guests & family", description: "Formal attire. Suits, long dresses, and dressy separates are welcome." },
-    { title: "Principal sponsors", description: "Formal attire in a color from the wedding palette." },
+    { title: "Guests", description: "Formal attire. Suits, long dresses, and dressy separates are welcome." },
   ],
   // These swatches use the palette in theme.css. A hex value can override a swatch.
   swatches: [
@@ -77,8 +78,6 @@ window.WEDDING = {
 
   notes: [
     { title: "Gift guide", description: "Celebrating with you is the best gift we could ask for." },
-    { title: "Unplugged ceremony", description: "Please put your phones away during the ceremony and enjoy the moment with us." },
-    { title: "Plus-ones", description: "Please refer to the names on your invitation when replying." },
     { title: "Arrival", description: "Please arrive a little early so we can start the ceremony together." },
   ],
 
