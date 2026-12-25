@@ -91,7 +91,7 @@ window.WEDDING = {
     snapshot: { file: "invitation-bouquet.webp", alt: "Renz and Rizzle with a white bouquet", position: "50% 50%" },
     secondSnapshot: { file: "invitation-bench.webp", alt: "Renz and Rizzle sitting together on a park bench", position: "50% 50%" },
     keepsake: { file: "keepsake-hands.webp", alt: "Renz and Rizzle holding hands, with the engagement ring visible", position: "50% 60%" },
-    event: { file: "wedding-details.jpg", alt: "The couple together outdoors", position: "50% 50%" },
+    event: { file: "wedding-details.webp", alt: "Renz and Rizzle outdoors with a white bouquet", position: "50% 50%" },
     banner: { file: "details-banner.jpg", alt: "A moment from the wedding day", position: "50% 100%" },
     ceremony: { file: "ceremony.jpg", alt: "Sample ceremony setting", position: "50% 50%" },
     reception: { file: "reception.jpg", alt: "Sample reception setting", position: "50% 60%" },
