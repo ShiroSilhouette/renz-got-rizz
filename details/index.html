@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#faf7fb">
   <title>Wedding Details</title>
   <link rel="stylesheet" href="../theme.css">
-  <link rel="stylesheet" href="../styles.css?v=gift-spaced-20261225">
-  <script src="../wedding.js?v=gift-spaced-20261225" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=individual-qr-20261225">
+  <script src="../wedding.js?v=individual-qr-20261225" defer></script>
   <script src="../gallery-index.js" defer></script>
-  <script src="../site.js?v=gift-inline-20261225" defer></script>
+  <script src="../site.js?v=individual-qr-20261225" defer></script>
   <style id="music-style">
     #music-toggle {
       position: fixed;
@@ -103,8 +103,20 @@
       <div class="notes-grid" data-notes></div>
       <template id="gift-options">
         <div class="gift-frame">
-          <img id="gift-codes" src="../assets/gift-options-spaced.png" width="1017" height="292" alt="Three InstaPay QR codes for optional monetary gifts">
+          <a href="../assets/gift-qr-1.png" download="Gift-QR-1.png" aria-label="Download QR code 1" title="Download QR code 1">
+            <img src="../assets/gift-qr-1.png" width="324" height="292" alt="InstaPay QR code 1">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
+          <a href="../assets/gift-qr-2.png" download="Gift-QR-2.png" aria-label="Download QR code 2" title="Download QR code 2">
+            <img src="../assets/gift-qr-2.png" width="285" height="292" alt="InstaPay QR code 2">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
+          <a href="../assets/gift-qr-3.png" download="Gift-QR-3.png" aria-label="Download QR code 3" title="Download QR code 3">
+            <img src="../assets/gift-qr-3.png" width="318" height="292" alt="InstaPay QR code 3">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          </a>
         </div>
+        <button type="button" class="gift-action"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Save QR Codes</button>
       </template>
     </section>
 

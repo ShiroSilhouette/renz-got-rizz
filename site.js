@@ -123,7 +123,12 @@
       for (const entry of wedding[section]) {
         const item = element("article");
         item.append(element("h3", entry.title), element("p", entry.description));
-        if (entry.giftOptions) item.append(select("#gift-options").content.cloneNode(true));
+        if (entry.giftOptions) {
+          item.append(select("#gift-options").content.cloneNode(true));
+          item.querySelector(".gift-action").addEventListener("click", () => {
+            item.querySelectorAll("a[download]").forEach(link => link.click());
+          });
+        }
         container.append(item);
       }
     }
