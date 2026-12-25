@@ -87,7 +87,7 @@ window.WEDDING = {
   // Upload replacements to assets/photos/ using these names, or change file below.
   // Adjust position to move the crop, e.g. "50% 25%" shows more of the top.
   photos: {
-    main: { file: "main-couple-photo.jpg", alt: "A couple celebrating their wedding", position: "50% 42%" },
+    main: { file: "invitation-portrait.webp", alt: "Renz and Rizzle holding hands in front of a stone wall", position: "50% 90%" },
     snapshot: { file: "invitation-snapshot.jpg", alt: "A quiet moment together", position: "50% 47%" },
     secondSnapshot: { file: "second-invitation-snapshot.jpg", alt: "A couple walking together outdoors", position: "50% 70%" },
     keepsake: { file: "keepsake-hands.webp", alt: "Renz and Rizzle holding hands, with the engagement ring visible", position: "50% 60%" },
