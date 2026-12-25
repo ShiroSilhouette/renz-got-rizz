@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 
 const root = new URL("../", import.meta.url);
@@ -23,3 +23,11 @@ for (const name of photos) {
 }
 await writeFile(new URL("gallery-index.js", output), `window.WEDDING_GALLERY = ${JSON.stringify(photos)};\n`);
 console.log(`Built ${fileURLToPath(output)} with ${photos.length} gallery photos.`);
+
+
+// Serve the same invitation at a separate, self-canonical sharing URL.
+const invitation = await readFile(new URL("index.html", output), "utf8");
+const sharePage = invitation.replace(/(<meta property="og:url" content="[^"]+\/)"\s*>/, '$1invite.html">')
+  .replace('name="twitter:card" content="summary"', 'name="twitter:card" content="summary_large_image"')
+  .replaceAll('wedding-preview.png', 'wedding-share.jpg');
+await writeFile(new URL("invite.html", output), sharePage);
