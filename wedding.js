@@ -88,8 +88,8 @@ window.WEDDING = {
   // Adjust position to move the crop, e.g. "50% 25%" shows more of the top.
   photos: {
     main: { file: "invitation-portrait.webp", alt: "Renz and Rizzle holding hands in front of a stone wall", position: "50% 90%" },
-    snapshot: { file: "invitation-snapshot.jpg", alt: "A quiet moment together", position: "50% 47%" },
-    secondSnapshot: { file: "second-invitation-snapshot.jpg", alt: "A couple walking together outdoors", position: "50% 70%" },
+    snapshot: { file: "invitation-bouquet.webp", alt: "Renz and Rizzle with a white bouquet", position: "50% 50%" },
+    secondSnapshot: { file: "invitation-bench.webp", alt: "Renz and Rizzle sitting together on a park bench", position: "50% 50%" },
     keepsake: { file: "keepsake-hands.webp", alt: "Renz and Rizzle holding hands, with the engagement ring visible", position: "50% 60%" },
     event: { file: "wedding-details.jpg", alt: "The couple together outdoors", position: "50% 50%" },
     banner: { file: "details-banner.jpg", alt: "A moment from the wedding day", position: "50% 100%" },
