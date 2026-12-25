@@ -409,6 +409,10 @@
       if (!style || !page.querySelector("#rsvp")) throw Error("Incomplete details");
       document.head.append(document.importNode(style, true));
       page.body.querySelectorAll("script, #details-music, #music-toggle").forEach(node => node.remove());
+      // Resolve images against the fetched details page before importing into the invitation.
+      for (const image of page.body.querySelectorAll("img[src]")) {
+        image.src = new URL(image.getAttribute("src"), response.url || url).href;
+      }
       for (const node of page.body.children) savedDetails.append(document.importNode(node, true));
       return true;
     }).catch(() => false);
