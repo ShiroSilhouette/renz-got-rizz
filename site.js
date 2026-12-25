@@ -123,6 +123,22 @@
       for (const entry of wedding[section]) {
         const item = element("article");
         item.append(element("h3", entry.title), element("p", entry.description));
+        if (entry.giftOptions) {
+          const dialog = select("#gift-options");
+          const open = element("button", "", "gift-action");
+          open.type = "button";
+          open.setAttribute("aria-haspopup", "dialog");
+          open.setAttribute("aria-controls", dialog.id);
+          const heart = element("span", "♡");
+          heart.setAttribute("aria-hidden", "true");
+          open.append(heart, "View Gift Options");
+          open.addEventListener("click", () => {
+            const codes = dialog.querySelector("img");
+            if (!codes.hasAttribute("src")) codes.src = dialog.querySelector("a[download]").href;
+            dialog.showModal();
+          });
+          item.append(open);
+        }
         container.append(item);
       }
     }

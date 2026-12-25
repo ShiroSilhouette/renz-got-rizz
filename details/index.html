@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#faf7fb">
   <title>Wedding Details</title>
   <link rel="stylesheet" href="../theme.css">
-  <link rel="stylesheet" href="../styles.css?v=venue-times-20261225">
-  <script src="../wedding.js?v=attire-guide-20261225" defer></script>
+  <link rel="stylesheet" href="../styles.css?v=gift-options-20261225">
+  <script src="../wedding.js?v=gift-options-20261225" defer></script>
   <script src="../gallery-index.js" defer></script>
-  <script src="../site.js?v=venue-times-20261225" defer></script>
+  <script src="../site.js?v=gift-options-20261225" defer></script>
   <style id="music-style">
     #music-toggle {
       position: fixed;
@@ -101,6 +101,14 @@
     <section class="notes section-shell section-gap" aria-labelledby="notes-title">
       <h2 class="section-heading" id="notes-title">Good to <em>Know</em></h2>
       <div class="notes-grid" data-notes></div>
+      <dialog id="gift-options" aria-labelledby="gift-title">
+        <form method="dialog"><button class="gift-close" aria-label="Close gift options" autofocus>×</button></form>
+        <div class="gift-mark" aria-hidden="true"></div>
+        <h2 id="gift-title" class="section-heading">Gift <em>Options</em></h2>
+        <img id="gift-codes" width="927" height="292" alt="Three InstaPay QR codes for optional monetary gifts">
+        <a class="gift-action" href="../assets/gift-options.webp" download="Gift-QR-Codes.webp"><span aria-hidden="true">↓</span> Save QR codes</a>
+        <p>Thank you for your kindness and generosity.</p>
+      </dialog>
     </section>
 
     <section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
