@@ -63,7 +63,7 @@ window.WEDDING = {
   ],
 
   attire: [
-    { title: "Guests", description: "Formal attire. Suits, long dresses, and dressy separates are welcome." },
+    { title: "Guests - Attire Guide", description: "Kindly follow our suggested attire and color palette below to match our wedding theme. Strictly no casual clothes, shoes, or white-colored attire." },
   ],
   // These swatches use the palette in theme.css. A hex value can override a swatch.
   swatches: [
@@ -74,7 +74,6 @@ window.WEDDING = {
     { name: "Blush", color: "var(--blush)" },
     { name: "Yellow", color: "var(--yellow)" },
   ],
-  attireNote: "Our final attire guide will be shared with the invitation.",
 
   notes: [
     { title: "Gift guide", description: "Celebrating with you is the best gift we could ask for." },
