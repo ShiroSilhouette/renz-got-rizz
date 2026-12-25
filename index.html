@@ -52,7 +52,8 @@
   white-space: nowrap;
   border: 1px solid #9685af;
   border-radius: 2em;
-  padding: .32em .85em;
+  font-size: clamp(.68rem, 2.75cqw, .97rem);
+  padding: .39em 1.2em;
   background: #f4effa;
 }
 .invite-details:is(:hover, :focus-visible) .scrapbook-caption {
@@ -118,7 +119,7 @@
 
           <a class="invite-details" href="./details/">
             <span class="scrapbook-script">The Details</span>
-            <span class="scrapbook-caption">Tap to view <span aria-hidden="true">→</span></span>
+            <span class="scrapbook-caption">Tap to view</span>
           </a>
           <figure class="ring-keepsake">
             <div class="keepsake-lid" aria-hidden="true"></div>
@@ -131,12 +132,12 @@
             <div style="overflow:hidden"><img data-photo="snapshot" width="420" height="300" alt="" loading="lazy"></div>
             <div style="overflow:hidden;margin-top:1.4cqw"><img style="transform:scale(1.85);transform-origin:right 42%" data-photo="secondSnapshot" width="420" height="300" alt="" loading="lazy"></div>
           </figure>
-          <a class="reply-card" href="./details/#rsvp">
+          <div class="reply-card">
             <span class="reply-card-monogram" aria-hidden="true"></span>
             <span class="scrapbook-script">RSVP</span>
             <span class="scrapbook-caption">Kindly respond</span>
             <span class="reply-card-deadline" data-copy="rsvpCardDeadline">By January 10, 2027</span>
-          </a>
+          </div>
         </div>
 
         <div class="scrapbook-story">
